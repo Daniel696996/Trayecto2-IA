@@ -80,13 +80,16 @@ Diseñar, desarrollar y validar un prototipo funcional de asistente de inteligen
 Trayecto2-IA/
 ├── assets/
 │   └── img/
-│       └── tyr-logo.png       # Logo oficial 
+│       └── tyr-logo.png       # Logo oficial del proyecto
 ├── backend/
+│   └── __pycache__/ 
+│       └── server.cpython-314.pyc 
 │   └── server.py              # Servidor proxy en Python
 ├── css/
 │   └── styles.css             # Estilos de la interfaz
 ├── tests/
 │   └── run_tests.py           # Pruebas del proyecto
+├── .gitignore                 # Archivos excluidos de Git (Python y claves)
 ├── bitacora.md                # Documentación del proceso
 ├── index.html                 # Estructura de la aplicación
 └── README.md                  # Documentación general
