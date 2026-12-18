@@ -242,7 +242,7 @@ Al cierre de la Semana 2, TYR cuenta con la maquetación de los 4 estados, las r
 | José Daniel Pabón Villanueva | Backend | Desarrollo del backend y de la página con herramientas de IA. | [@Dani3VILL_99](https://github.com/Dani3VILL_99) |
 | Francisco Javier Salgado Hernández | Frontend | Diseño de la colorimetría y del estilo del asistente de IA. | [@salgadofrancisco920](https://github.com/salgadofrancisco920) |
 | Diego Alejandro Agudelo Torres | Unificación de prompts | Unificar los prompts y los ajustes de los demás integrantes. | [@alejo761-collab](https://github.com/alejo761-collab) |
-| Esnaider Andrey Muñoz Velez | Documentador | Verificar que el trabajo cumpla con lo requerido en la documentación. | [@Lumine](https://github.com/Lumine) |
+| Esnaider Andrey Muñoz Velez | Documentador | Verificar que el trabajo cumpla con lo requerido en la documentación. | [@lumine909](https://github.com/lumine909) |
 
 ### 📧 Contacto de los integrantes
 - **José Daniel Pabón Villanueva:** danielpabon899@gmail.com
