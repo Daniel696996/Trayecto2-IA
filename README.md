@@ -162,20 +162,6 @@ El proyecto contempla los siguientes aspectos:
 - Nemotron 3 Ultra.
 - ERNIE-5.5-Flash-Preview.
 
-### Criterios de evaluación
-
-| Criterio | Descripción | Ponderación |
-|---|---|---|
-| Por definir | Por definir | Por definir |
-
-### Matriz comparativa
-
-| Modelo | Puntuación | Observaciones |
-|---|---:|---|
-| Gemma 4 31B | Pendiente | Pendiente |
-| Nemotron 3 Ultra | Pendiente | Pendiente |
-| ERNIE-5.5-Flash-Preview | Pendiente | Pendiente |
-
 ### Modelo seleccionado
 
 **ERNIE-5.5-Flash-Preview**
