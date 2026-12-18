@@ -190,7 +190,66 @@ ALTO IMPACTO
 Memoria efímera por sesión/ventana de resumen: Los mensajes resumidos se procesan para generar la síntesis y no se retienen como base de entrenamiento ni perfil de usuario, garantizando que nada quede guardado para "enseñarse" a sí misma.
 
 ```
+
 ---
 
+## SEMANA 3: Evaluación y Selección de Modelo, Integración con ERNIE, Identidad Visual y Pruebas
 
+### Contexto y flujo de trabajo
+- En la semana 3 el objetivo fue evaluar los modelos candidatos (**Gemma 4 31B**, **Nemotron 3 Ultra** y **ERNIE-5.5-Flash-Preview**), seleccionar un modelo gratuito/viable para conectar realmente al backend proxy de **TYR**, actualizar la identidad visual con el logo oficial y su colorimetría, separar con claridad el modo funcional del modo de pruebas en la interfaz y ampliar la suite de pruebas automatizadas.
 
+1. **Integración del modelo real (`ERNIE-5.5-Flash-Preview (free)` vía OpenRouter):**
+   - Se configuró `backend/server.py` mediante variables de entorno (`ERNIE_API_KEY`, `ERNIE_MODEL`, `ERNIE_URL`, `TYR_PROVIDER`, `TYR_PORT`) manteniendo la clave únicamente en el servidor (nunca expuesta en el navegador ni en `/api/health`).
+   - Se añadió el endpoint `GET /api/health` que informa el proveedor activo, modelo configurado, bandera booleana `hasKey` y confirmación de procesamiento efímero (`ephemeral: true`).
+   - Se implementó el orden estricto de validación en `POST /api/tyr`: límite de tasa (20 req/min por IP → `429`), tamaño máximo (64 KB → `413`), JSON válido (`400`), saneo de datos personales (correos, cédulas, enlaces, archivos adjuntos y nombres tras "me llamo" / "mi nombre es"), bloqueo de contenido íntimo/sensible (`422`), bloqueo de alto impacto (`409`), verificación de clave (`503`) y llamada al proveedor.
+   - Se normalizó la respuesta del modelo eliminando bloques de razonamiento (`<think>`) y cercas de Markdown antes de validar el JSON del resumen (devolviendo `502` si no es válido).
+   - Se definieron límites de uso: máximo 8 mensajes recientes por solicitud, recorte de 20.000 caracteres por mensaje, entre 256 y 4.000 tokens de salida (1.400 por defecto) y 35 segundos de tiempo máximo de espera.
+   - Se soportan tres tipos de respuesta (`resumen`, `respuesta` y `aclaracion`).
+
+2. **Actualización de identidad visual y diseño responsivo (`assets/img/tyr-logo.png`, `css/styles.css`, `index.html`):**
+   - Se reemplazó el logotipo SVG provisional por el logo oficial `assets/img/tyr-logo.png` tanto en la burbuja flotante como en la cabecera del panel.
+   - Se extrajo la paleta de colores oficial del logo y se centralizó en variables CSS: azul (`#04B2E0`), azul profundo (`#096CCD`), teal (`#02CDAC`), verde (`#67D45A`), plata (`#E8E8E8`), acero (`#787888`) y fondo obsidiana (`#0B0E14`).
+   - Se agregó un indicador visible de modo en la cabecera (`updateModeBadge()`): **Modo Funcional · Modelo real**, **Modo Prueba · Respaldo local** o **Modo Prueba · Simulación local**.
+   - Se mejoró el diseño responsivo: en pantallas móviles el panel se adapta como hoja inferior y se oculta el mock de chat de fondo para priorizar la legibilidad.
+
+3. **Herramientas complementarias, pruebas y documentación:**
+   - Se creó una **calculadora de tokens y costos** (`calculadora.html` y `css/calculadora.css`) con la identidad visual de TYR y un presupuesto de referencia para resumen de chats con ERNIE (**$0,000675 USD** por consulta).
+   - Se ejecutó y amplió la suite automatizada (`tests/run_tests.py`), logrando **23 de 25 pruebas aprobadas** (las dos pendientes corresponden a la creación del archivo `guia_implementacion_tyr.txt` y a la prueba de navegador opcional por no estar instalado Selenium).
+   - Se documentó la configuración paso a paso para Windows (PowerShell) y Linux/macOS en `1_guia_ejecucion_modelo_IA.txt`, el comportamiento técnico del backend en `2_comportamiento_backend_TYR_y_resumen_del_dia.txt` y la actualización general del proyecto en `README.md`.
+
+### Prompt Final — Semana 3
+```markdown
+Actúa como un ingeniero de software senior especializado en backends en Python, arquitecturas full-stack seguras y frontends responsivos en HTML/CSS/JavaScript.
+
+Estoy evolucionando el proyecto **TYR — Inteligencia con carácter** (asistente ético para resumir chats de WhatsApp) sobre la siguiente estructura de archivos:
+- `assets/img/tyr-logo.png` (logo oficial)
+- `backend/server.py` (servidor HTTP sin frameworks con `ThreadingHTTPServer`, `GET /api/health` y `POST /api/tyr`)
+- `css/styles.css` (estilos y variables de colorimetría)
+- `index.html` (interfaz, `TyrStateManager`, `runTyrAgent()`, `callRealAgent()` y `updateModeBadge()`)
+- `tests/run_tests.py` (suite de pruebas automatizadas)
+- `README.md` y `bitacora.md` (documentación)
+
+Aplica los siguientes cambios manteniendo intacta la seguridad, la memoria efímera y la estabilidad del proyecto:
+
+1. **Conexión real a `ERNIE-5.5-Flash-Preview (free)` vía OpenRouter (`backend/server.py`):**
+   - Configura el proveedor por variables de entorno (`ERNIE_API_KEY`, `ERNIE_MODEL`, `ERNIE_URL`, `TYR_PROVIDER`, `TYR_PORT`) con `baidu/ernie-5.5-flash-preview:free` como modelo por defecto y `https://openrouter.ai/api/v1/chat/completions` como endpoint.
+   - Mantén la clave de API exclusivamente en el servidor; jamás la expongas en el navegador ni en `GET /api/health` (este endpoint solo debe devolver `provider`, `model`, `hasKey` booleano y `ephemeral: true`).
+   - Conserva el orden estricto de validación: límite de solicitudes (20/min por IP → `429`), tamaño máximo (64 KB → `413`), JSON válido (`400`), saneo de datos personales (correos, cédulas, enlaces, archivos y nombres propios tras "me llamo" / "mi nombre es"), bloqueo de contenido íntimo (`422`), bloqueo de alto impacto (`409`), verificación de clave (`503`) y llamada upstream con límite de 8 mensajes recientes, 20.000 caracteres por mensaje y 35 s de timeout.
+   - Normaliza la respuesta del modelo eliminando bloques `<think>` y cercas Markdown antes de validar el JSON esperado (`resumen`, `respuesta` o `aclaracion`).
+
+2. **Identidad visual oficial y diseño responsivo (`css/styles.css`, `index.html`):**
+   - Reemplaza el logo SVG provisional por `assets/img/tyr-logo.png` en la burbuja flotante y en la cabecera del panel.
+   - Extrae y centraliza la paleta oficial del logo en variables CSS: azul (`#04B2E0`), azul profundo (`#096CCD`), teal (`#02CDAC`), verde (`#67D45A`), plata (`#E8E8E8`), acero (`#787888`) y fondo obsidiana (`#0B0E14`).
+   - Ajusta la maquetación para que sea responsiva en escritorio y móvil (convirtiendo el panel en hoja inferior en pantallas pequeñas y ocultando el mock de WhatsApp de fondo).
+
+3. **División clara entre modo funcional y modo de prueba (`index.html`):**
+   - Añade `updateModeBadge()` en la cabecera para indicar el origen real de cada respuesta: **Modo Funcional · Modelo real**, **Modo Prueba · Respaldo local** o **Modo Prueba · Simulación local**.
+   - Si no hay clave (`503`), no hay red o el proveedor falla (`502`), haz fallback limpio a la simulación local sin romper `TyrStateManager` (`empty -> loading -> response / error`). Los bloqueos de seguridad (`409` y `422`) nunca deben sustituirse por simulación.
+
+4. **Pruebas y verificación:**
+   - Amplía `tests/run_tests.py` con casos de normalización de respuestas, selección de proveedor y compatibilidad, asegurando que las validaciones éticas y de seguridad queden cubiertas.
+```
+
+### Enseñanza y Aprendizaje (Semana 3)
+* **Enseñanza:** Integrar un modelo real de IA implica mucho más que enviar un `fetch`: requiere normalizar salidas impredecibles (bloques de razonamiento o Markdown alrededor del JSON), manejar códigos de error HTTP claros y ofrecer transparencia en la interfaz para que el usuario sepa siempre si está recibiendo una respuesta real del modelo o un respaldo local.
+* **Lo que aprendimos:** Centralizar la configuración en variables de entorno, acompañar el desarrollo con pruebas automatizadas (`23/25` OK) y documentar con guías reproducibles para Windows y Linux permite que cualquier integrante del equipo levante y valide el proyecto de forma segura sin exponer credenciales.

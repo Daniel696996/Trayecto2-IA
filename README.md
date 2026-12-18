@@ -101,17 +101,14 @@ Trayecto2-IA/
 TYR utiliza una identidad visual inspirada en la mitología nórdica (Týr) fusionada con una estética futurista y minimalista, usando **Cinzel** para el logotipo/título y **Sora** para la interfaz, junto con un símbolo geométrico basado en la **T** y la runa **Tiwaz**.
 
 ### Paleta de colores
+La paleta se extrajo del logo oficial y se centralizó en variables CSS.
+
 | Color | Código HEX | Aplicación |
 |---|---|---|
-| Obsidiana | `#0B0E14` | Fondo base oscuro |
-| Pizarra | `#131822` | Superficies y contenedores |
-| Titanio / Plata metálica | `#8E9BAE` / `#E2E8F0` | Detalles metálicos, textos y bordes |
-| Cian eléctrico | `#00F0FF` | Acento principal y runa activa |
-| Verde esmeralda | `#00E676` | Estado disponible y confirmaciones |
-| Ámbar / Rojo de estado | `#FFB020` / `#FF4D4D` | Avisos, pausa, bloqueo y errores |
+| Por definir | Por definir | Por definir |
 
 ### Tipografía
-**Cinzel** (logotipo y títulos) y **Sora** (textos y controles de la interfaz), con soporte de carga web y fallback limpio.
+Por definir.
 
 ### Estados de la interfaz
 
@@ -128,40 +125,66 @@ TYR utiliza una identidad visual inspirada en la mitología nórdica (Týr) fusi
 
 | Componente | Responsabilidad |
 |---|---|
-| `TyrStateManager` | Gestión centralizada de estados, historial efímero, pausa y bloqueos. |
-| `runTyrAgent()` | Capa de servicio para simulación local y conexión a API/proxy. |
-| `render()` | Renderizado de estados y componentes de la interfaz. |
-| `escapeHtml()` | Escape de caracteres HTML para prevenir inyección/XSS. |
-| `backend/server.py` | Servidor proxy en Python con saneo y bloqueos de respaldo. |
-| Event Listeners | Gestión de interacciones del usuario, barra de pruebas y atajos. |
+| `TyrStateManager` | Gestión de estados e historial. |
+| `runTyrAgent()` | Simulación del procesamiento del asistente. |
+| `render()` | Actualización de la interfaz. |
+| `escapeHtml()` | Escape de caracteres HTML. |
+| Event Listeners | Gestión de las interacciones del usuario. |
 
 ### Flujo de funcionamiento
-El flujo parte desde la interfaz de TYR hacia `TyrStateManager`, aplica saneo y controles éticos previos, pasa por el estado de carga con limpieza de temporizadores y resuelve hacia respuesta (con resumen, tono y fuentes) o error (con reintentos y control humano), manteniendo los datos en memoria efímera durante la sesión.
+El flujo detallado de funcionamiento se encuentra pendiente de documentar.
 
 ### Decisiones técnicas
-Se separaron la gestión de estados, los filtros éticos y la capa de comunicación/simulación para mantener el código modular, evitar fugas de temporizadores, proteger las claves en el servidor y permitir pruebas sin depender de una conexión externa activa.
+Pendiente de documentar.
 
 ## 🛡️ Inteligencia artificial ética y responsable
 
 El proyecto contempla los siguientes aspectos:
 
-- **Privacidad y protección de datos:** ocultamiento de nombres propios, cédulas/documentos y correos; sin lectura de QR, códigos de barras ni archivos sin permiso explícito.
-- **Prevención de sesgos y puntuación social:** sin puntuaciones sociales, rankings ni juicios sobre personas.
-- **Transparencia y explicabilidad:** aviso visible de IA, indicación de fuentes y trazabilidad de guardrails.
-- **Consentimiento y control humano:** permisos explícitos para enlaces/archivos/QR, modo pausa y control humano.
-- **Gestión de la memoria:** memoria efímera por sesión, sin persistencia ni entrenamiento con datos del usuario.
-- **Tratamiento de situaciones de alto impacto:** bloqueo ante instituciones de salud certificadas y alertas legales, bancarias o de emergencia.
-- **Supervisión humana:** validación y control del usuario antes de confiar o enviar respuestas.
+- **Privacidad y protección de datos.**
+- **Prevención de sesgos.**
+- **Transparencia y explicabilidad.**
+- **Consentimiento del usuario.**
+- **Gestión de la memoria.**
+- **Tratamiento de situaciones de alto impacto.**
+- **Supervisión humana.**
+
+## 🤖 Evaluación de modelos de inteligencia artificial
+
+### Modelos evaluados
+- Gemma 4 31B.
+- Nemotron 3 Ultra.
+- ERNIE-5.5-Flash-Preview.
+
+### Criterios de evaluación
+
+| Criterio | Descripción | Ponderación |
+|---|---|---|
+| Por definir | Por definir | Por definir |
+
+### Matriz comparativa
+
+| Modelo | Puntuación | Observaciones |
+|---|---:|---|
+| Gemma 4 31B | Pendiente | Pendiente |
+| Nemotron 3 Ultra | Pendiente | Pendiente |
+| ERNIE-5.5-Flash-Preview | Pendiente | Pendiente |
+
+### Modelo seleccionado
+
+**ERNIE-5.5-Flash-Preview**
+
+#### Justificación de la selección
+Pendiente de documentar.
 
 ## 🚀 Instalación y ejecución
 
 ### Requisitos previos
-
+- Python 3.10 o superior.
 - Navegador web moderno.
 - Editor de código.
-- Python 3 (para ejecutar el servidor proxy local).
 - Git.
-- Live Server (opcional).
+- Una clave de API de OpenRouter (solo para el modo funcional).
 
 ### Pasos
 
@@ -169,15 +192,27 @@ El proyecto contempla los siguientes aspectos:
 
    ```bash
    git clone https://github.com/Daniel696996/Trayecto2-IA.git
-   ```
-
-2. **Acceder al directorio del proyecto:**
-
-   ```bash
    cd Trayecto2-IA
    ```
 
-3. **Abrir el proyecto en Visual Studio Code:**
+2. **Iniciar el backend con la clave** (reemplaza `TU_CLAVE`):
+
+   Windows (PowerShell):
+   ```powershell
+   $env:ERNIE_API_KEY="TU_CLAVE"; python backend/server.py
+   ```
+
+   Linux / macOS:
+   ```bash
+   export ERNIE_API_KEY="TU_CLAVE"
+   python3 backend/server.py
+   ```
+
+3. **Abrir la aplicación desde el servidor:** `http://127.0.0.1:8787/`.
+
+   Si se abre `index.html` como archivo, la aplicación funciona en modo simulación local.
+
+4. **Verificar la configuración:**
 
    ```bash
    code .
@@ -185,53 +220,63 @@ El proyecto contempla los siguientes aspectos:
 
 4. **Ejecutar la aplicación:**
 
-   Abre `index.html` directamente en el navegador, utiliza Live Server o inicia `backend/server.py` según el modo de prueba.
+   Abre `index.html` directamente en el navegador o utiliza la extensión Live Server de Visual Studio Code.
 
 ## 🧪 Pruebas y validaciones
 
+Resultados de `tests/run_tests.py` al cierre de la Semana 3:
+
 | Prueba | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|
-| Transición entre los 4 estados (`empty`, `loading`, `response`, `error`) | Cambio visual limpio sin timers colgados | Validado en la maquetación y pruebas del prototipo | Completado |
-| Saneo de datos sensibles y bloqueos de alto impacto | Ocultamiento de datos y bloqueo en casos críticos | Validado en las capas de ética y servidor proxy | Completado |
+| Por definir | Por definir | Por definir | Pendiente |
 
 ## 📊 Estado actual del proyecto
 
-Al cierre de la Semana 2, TYR cuenta con la maquetación de los 4 estados, las reglas éticas y bloqueos de alto impacto, la memoria efímera y el servidor proxy base en Python para preparar la integración del modelo.
+Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 
 ### Funcionalidades implementadas
 
-- [x] Diseño de la interfaz y los 4 estados.
-- [x] Gestión centralizada de estados (`TyrStateManager`).
-- [x] Reglas éticas, saneo y bloqueos de alto impacto.
-- [x] Memoria efímera durante la sesión.
-- [x] Servidor proxy base en Python (`backend/server.py`).
+- [x] Diseño de la interfaz.
+- [x] Gestión de estados.
+- [x] Simulación de respuestas.
+- [x] Historial durante la sesión.
+- [x] Manejo de errores.
 
 ### Funcionalidades pendientes
 
-- [ ] Completar las etapas posteriores del trayecto.
-- [ ] Ampliar pruebas y documentación final del proyecto.
+- [ ] Integración con un modelo real de inteligencia artificial.
+- [ ] Completar la documentación de las funcionalidades pendientes.
+- [ ] Ampliar las pruebas y validaciones.
 
 ## ⚠️ Limitaciones del proyecto
 
-- Las pruebas iniciales de flujo conversacional operan sobre contexto simulado/de prueba.
-- La detección por patrones de texto en el prototipo es una primera barrera y no reemplaza servicios especializados en producción.
+- Las respuestas del asistente son simuladas.
+- La integración con un modelo real de inteligencia artificial está pendiente.
 
 ## 🔮 Próximas mejoras
 
-- Continuar con la evolución planificada del proyecto en las siguientes etapas.
-- Reforzar validaciones, pruebas y documentación técnica.
+- Integrar un modelo real de inteligencia artificial.
+- Completar la documentación técnica.
+- Ampliar las pruebas y validaciones.
+- Desarrollar las funcionalidades pendientes.
 
 ## 📅 Evolución del proyecto
 
-### Semana 1 — Creación del Asistente IA y Maquetación de los 4 Estados
-- **Objetivo:** Construir una maqueta navegable de TYR con identidad visual definida y flujo de interacción en sus 4 estados principales (`empty`, `loading`, `response` y `error`).
-- **Actividades realizadas:** Organización en célula, depuración del prompt, maquetación en HTML/CSS con apoyo de Claude y estructuración de los 4 estados y controles de prueba.
-- **Resultados obtenidos:** Prototipo visual y funcional de los 4 estados listo para iterar y escalar.
+### Semana 1 — Diseño y prototipado
+- **Objetivo:** Pendiente de documentar.
+- **Actividades realizadas:** Pendiente de documentar.
+- **Resultados obtenidos:** Pendiente de documentar.
 
-### Semana 2 — Privacidad, Reglas Éticas, Alto Impacto y Servidor Backend
-- **Objetivo:** Incorporar las reglas de IA ética y responsable, los bloqueos de alto impacto, la memoria efímera y la base del servidor proxy en Python.
-- **Actividades realizadas:** Definición de restricciones de privacidad y alto impacto, integración de filtros con Claude y automatización del servidor proxy en Python (`backend/server.py`) con OpenCode.
-- **Resultados obtenidos:** Base ética y de backend integrada sobre la maquetación de TYR.
+### Semana 2 — Inteligencia artificial responsable
+- **Objetivo:** Pendiente de documentar.
+- **Actividades realizadas:** Pendiente de documentar.
+- **Resultados obtenidos:** Pendiente de documentar.
+
+### Semana 3 — Evaluación y selección de modelos
+- **Objetivo:** Pendiente de documentar.
+- **Actividades realizadas:** Pendiente de documentar.
+- **Resultados obtenidos:** Pendiente de documentar.
+
 
 ## 👨‍💻 Equipo de desarrollo
 
