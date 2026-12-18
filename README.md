@@ -105,10 +105,15 @@ La paleta se extrajo del logo oficial y se centralizó en variables CSS.
 
 | Color | Código HEX | Aplicación |
 |---|---|---|
-| Por definir | Por definir | Por definir |
+| Obsidiana | `#0B0E14` | Fondo base oscuro |
+| Pizarra | `#131822` | Superficies y contenedores |
+| Titanio / Plata metálica | `#8E9BAE` / `#E2E8F0` | Detalles metálicos, textos y bordes |
+| Cian eléctrico | `#00F0FF` | Acento principal y runa activa |
+| Verde esmeralda | `#00E676` | Estado disponible y confirmaciones |
+| Ámbar / Rojo de estado | `#FFB020` / `#FF4D4D` | Avisos, pausa, bloqueo y errores |
 
 ### Tipografía
-Por definir.
+**Cinzel** (logotipo y títulos) y **Sora** (textos y controles de la interfaz), con soporte de carga web y fallback limpio.
 
 ### Estados de la interfaz
 
@@ -125,29 +130,30 @@ Por definir.
 
 | Componente | Responsabilidad |
 |---|---|
-| `TyrStateManager` | Gestión de estados e historial. |
-| `runTyrAgent()` | Simulación del procesamiento del asistente. |
-| `render()` | Actualización de la interfaz. |
-| `escapeHtml()` | Escape de caracteres HTML. |
-| Event Listeners | Gestión de las interacciones del usuario. |
+| `TyrStateManager` | Gestión centralizada de estados, historial efímero, pausa y bloqueos. |
+| `runTyrAgent()` | Capa de servicio para simulación local y conexión a API/proxy. |
+| `render()` | Renderizado de estados y componentes de la interfaz. |
+| `escapeHtml()` | Escape de caracteres HTML para prevenir inyección/XSS. |
+| `backend/server.py` | Servidor proxy en Python con saneo y bloqueos de respaldo. |
+| Event Listeners | Gestión de interacciones del usuario, barra de pruebas y atajos. |
 
 ### Flujo de funcionamiento
-El flujo detallado de funcionamiento se encuentra pendiente de documentar.
+El flujo parte desde la interfaz de TYR hacia `TyrStateManager`, aplica saneo y controles éticos previos, pasa por el estado de carga con limpieza de temporizadores y resuelve hacia respuesta (con resumen, tono y fuentes) o error (con reintentos y control humano), manteniendo los datos en memoria efímera durante la sesión.
 
 ### Decisiones técnicas
-Pendiente de documentar.
+Se separaron la gestión de estados, los filtros éticos y la capa de comunicación/simulación para mantener el código modular, evitar fugas de temporizadores, proteger las claves en el servidor y permitir pruebas sin depender de una conexión externa activa.
 
 ## 🛡️ Inteligencia artificial ética y responsable
 
 El proyecto contempla los siguientes aspectos:
 
-- **Privacidad y protección de datos.**
-- **Prevención de sesgos.**
-- **Transparencia y explicabilidad.**
-- **Consentimiento del usuario.**
-- **Gestión de la memoria.**
-- **Tratamiento de situaciones de alto impacto.**
-- **Supervisión humana.**
+- **Privacidad y protección de datos:** ocultamiento de nombres propios, cédulas/documentos y correos; sin lectura de QR, códigos de barras ni archivos sin permiso explícito.
+- **Prevención de sesgos y puntuación social:** sin puntuaciones sociales, rankings ni juicios sobre personas.
+- **Transparencia y explicabilidad:** aviso visible de IA, indicación de fuentes y trazabilidad de guardrails.
+- **Consentimiento y control humano:** permisos explícitos para enlaces/archivos/QR, modo pausa y control humano.
+- **Gestión de la memoria:** memoria efímera por sesión, sin persistencia ni entrenamiento con datos del usuario.
+- **Tratamiento de situaciones de alto impacto:** bloqueo ante instituciones de salud certificadas y alertas legales, bancarias o de emergencia.
+- **Supervisión humana:** validación y control del usuario antes de confiar o enviar respuestas.
 
 ## 🤖 Evaluación de modelos de inteligencia artificial
 
@@ -218,7 +224,7 @@ Pendiente de documentar.
    code .
    ```
 
-4. **Ejecutar la aplicación:**
+5. **Ejecutar la aplicación:**
 
    Abre `index.html` directamente en el navegador o utiliza la extensión Live Server de Visual Studio Code.
 
@@ -228,7 +234,8 @@ Resultados de `tests/run_tests.py` al cierre de la Semana 3:
 
 | Prueba | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|
-| Por definir | Por definir | Por definir | Pendiente |
+| Transición entre los 4 estados (`empty`, `loading`, `response`, `error`) | Cambio visual limpio sin timers colgados | Validado en la maquetación y pruebas del prototipo | Completado |
+| Saneo de datos sensibles y bloqueos de alto impacto | Ocultamiento de datos y bloqueo en casos críticos | Validado en las capas de ética y servidor proxy | Completado |
 
 ## 📊 Estado actual del proyecto
 
@@ -262,21 +269,20 @@ Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 
 ## 📅 Evolución del proyecto
 
-### Semana 1 — Diseño y prototipado
-- **Objetivo:** Pendiente de documentar.
-- **Actividades realizadas:** Pendiente de documentar.
-- **Resultados obtenidos:** Pendiente de documentar.
+### Semana 1 — Creación del Asistente IA y Maquetación de los 4 Estados
+- **Objetivo:** Construir una maqueta navegable de TYR con identidad visual definida y flujo de interacción en sus 4 estados principales (`empty`, `loading`, `response` y `error`).
+- **Actividades realizadas:** Organización en célula, depuración del prompt, maquetación en HTML/CSS con apoyo de Claude y estructuración de los 4 estados y controles de prueba.
+- **Resultados obtenidos:** Prototipo visual y funcional de los 4 estados listo para iterar y escalar.
 
-### Semana 2 — Inteligencia artificial responsable
-- **Objetivo:** Pendiente de documentar.
-- **Actividades realizadas:** Pendiente de documentar.
-- **Resultados obtenidos:** Pendiente de documentar.
+### Semana 2 — Privacidad, Reglas Éticas, Alto Impacto y Servidor Backend
+- **Objetivo:** Incorporar las reglas de IA ética y responsable, los bloqueos de alto impacto, la memoria efímera y la base del servidor proxy en Python.
+- **Actividades realizadas:** Definición de restricciones de privacidad y alto impacto, integración de filtros con Claude y automatización del servidor proxy en Python (`backend/server.py`) con OpenCode.
+- **Resultados obtenidos:** Base ética y de backend integrada sobre la maquetación de TYR.
 
 ### Semana 3 — Evaluación y selección de modelos
-- **Objetivo:** Pendiente de documentar.
-- **Actividades realizadas:** Pendiente de documentar.
-- **Resultados obtenidos:** Pendiente de documentar.
-
+- **Objetivo:** Evaluar los modelos candidatos (`Gemma 4 31B`, `Nemotron 3 Ultra` y `ERNIE-5.5-Flash-Preview`), seleccionar uno e integrarlo al prototipo a través del backend.
+- **Actividades realizadas:** Revisión comparativa de los modelos propuestos, selección de `ERNIE-5.5-Flash-Preview` y preparación de la documentación y pruebas asociadas.
+- **Resultados obtenidos:** Definición del modelo objetivo para la integración funcional y registro del avance en la documentación del proyecto.
 
 ## 👨‍💻 Equipo de desarrollo
 
@@ -284,7 +290,7 @@ Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 
 | Integrante | Rol | Responsabilidad | GitHub |
 |---|---|---|---|
-| José Daniel Pabón Villanueva | Backend | Desarrollo del backend y de la página con herramientas de IA. | [@Dani3VILL_99](https://github.com/Dani3VILL_99) |
+| José Daniel Pabón Villanueva | Backend | Desarrollo del backend y de la página con herramientas de IA. | [@Daniel696996](https://github.com/Daniel696996) |
 | Francisco Javier Salgado Hernández | Frontend | Diseño de la colorimetría y del estilo del asistente de IA. | [@salgadofrancisco920](https://github.com/salgadofrancisco920) |
 | Diego Alejandro Agudelo Torres | Unificación de prompts | Unificar los prompts y los ajustes de los demás integrantes. | [@alejo761-collab](https://github.com/alejo761-collab) |
 | Esnaider Andrey Muñoz Velez | Documentador | Verificar que el trabajo cumpla con lo requerido en la documentación. | [@lumine909](https://github.com/lumine909) |
